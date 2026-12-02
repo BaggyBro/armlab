@@ -1,5 +1,11 @@
 <mujoco model="two_link">
   <compiler angle="radian"/>
+  
+  <option timestep="0.002" integrator="Euler"/>
+
+  <default>
+    <joint damping="0.05" armature="0" frictionloss="0"/>
+  </default>
 
   <worldbody>
     <body name="link1" pos="0 0 0.5">
@@ -13,4 +19,9 @@
       </body>
     </body>
   </worldbody>
+
+  <actuator>
+    <motor name="m1" joint="j1" gear="1" ctrlrange="-3 3"/>
+    <motor name="m2" joint="j2" gear="1" ctrlrange="-1 1"/>
+  </actuator>
 </mujoco>
