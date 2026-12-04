@@ -34,6 +34,12 @@ def _secret_params():
         "motor_gain":   r.uniform(0.93, 1.07, 2),       # actual torque / commanded torque
     }
 
+def weigh_link2(seed=None):
+    # take link 2 off and put it on a kitchen scale (1 g noise)
+    # stage 4 needs ONE directly measured number to pin the motor-gain scale
+    m2 = mujoco.MjModel.from_xml_path(str(XML)).body("link2").mass[0]
+    true = m2 * _secret_params()["mass_scale"][1]
+    return float(true + np.random.default_rng(seed).normal(0, 0.001))
 
 def reveal():
     # the answer key, ONLY after stage 4
