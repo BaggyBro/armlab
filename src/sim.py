@@ -51,8 +51,8 @@ def zero_torque(t, q, qd):
 def replay(model, logs, speed=1.0, pause=1.0):
     # play logged runs back in ONE mujoco viewer window, one after the other
     # logs = one log or a list of logs
-    # only ever open one viewer per python process, a second one segfaulted on fedora
-    # window stays open on the last frame until you close it
+    # only ever open one viewer per python process, a second one seg faults 
+    # window stays open on the last frame until closed 
     import mujoco.viewer
 
     if isinstance(logs, dict):

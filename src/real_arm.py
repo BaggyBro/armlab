@@ -1,6 +1,4 @@
 """
-Stage 3e: the "real" arm (pretend hardware)
-
 same arm as two_link.xml but NOT the same physics, like a real robot vs its CAD model:
   - link masses / inertias a bit off
   - different joint damping, plus coulomb friction (frictionloss) and armature (motor rotor inertia)
